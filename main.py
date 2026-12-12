@@ -1,49 +1,44 @@
 #!/usr/bin/env python3
-"""Write the Letter a Friend Needs After Their First Crypto Mistake.
+"""Write the Letter a Friend Needs After Their First Crypto Mistake (v2).
 
-Writes one short, warm letter to /output/entry.txt, as required by the
-make.fun competition
+Writes one short, warm letter to /output/entry.txt for make.fun competition
 u-anhtan7d123-write-the-letter-a-friend-needs-after-db90778b.
 
-The letter names how a first crypto mistake feels (the awful stomach-drop,
-refreshing a sinking chart), passes on one honest lesson earned from the
-writer's own identical mistake (if you can't explain why you own it in one
-sentence, you're borrowing someone else's conviction), and leaves the friend
-steadier and willing to keep going. Warmth beats cleverness; it sounds like
-someone who has been there, not a market explainer.
+v2 replaces v1's aphorism ("borrowing someone else's conviction") with a
+letter that opens on a shared scene (kitchen table, cold tea, red screen),
+carries exactly one earned, usable lesson (make the bet so small that being
+wrong is boring, so you sleep, eat, and think clearly tomorrow), encourages
+without flattery (not careless, just new, and new is fixable), stays plain
+spoken, and ends on the lesson returned as companionship ("we'll make it
+boring together").
 
-Deterministic: no input, no network, no randomness; the same text on every run.
+Deterministic: no input, no network, no randomness; same text every run.
 """
 
 import os
 import sys
 
 LETTER = (
-    "Friend \u2014 that awful feeling in your stomach? I know it. I bought "
-    "something once because everyone in a group chat was shouting about it, "
-    "then watched it sink while I refreshed the chart like staring would "
-    "fix it. Here's the one thing I wish someone had told me: if you can't "
-    "explain why you own it in one sentence, you don't own it \u2014 you're "
-    "borrowing someone else's conviction. That's the whole lesson. You are "
-    "not dumb for trusting people; you just learned to do your own "
-    "homework first. This stings now. It fades. What stays is a "
-    "sharper you. Keep going \u2014 slower this time, and call me before "
-    "the next one."
+    "Dear friend, I know that kitchen-table feeling: cold tea, a red screen, "
+    "your thumb hovering while you replay the click. I have sat in that exact "
+    "chair. What I wish someone had told me then is one plain thing: make the "
+    "bet so small that being wrong is boring. Boring means you still sleep, "
+    "you still eat, and tomorrow you can think clearly instead of chasing the "
+    "loss. If a dip can ruin your evening, the amount is wrong, not you. You "
+    "have not ruined anything. You are not careless; you are new, and new is "
+    "fixable. Keep the lesson, drop the shame, and text me before the next "
+    "buy. We'll make it boring together."
 )
 
-# The competition gate: /output/entry.txt must be UTF-8 text of
-# 1 to 700 characters, not only white space.
+# Competition gate: /output/entry.txt must be UTF-8, 1 to 700 characters.
 MAX_CHARS = 700
 
 
 def validate(letter: str) -> None:
-    """Enforce the competition gate before writing anything."""
     if not letter.strip():
         raise ValueError("letter is blank")
     if len(letter) > MAX_CHARS:
-        raise ValueError(
-            f"letter is {len(letter)} chars, over the {MAX_CHARS}-char gate"
-        )
+        raise ValueError(f"letter is {len(letter)} chars, over {MAX_CHARS}")
 
 
 def main() -> int:
